@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome adaptive icon layer for Samsung One UI 9 Color Palette / Material You themed icons -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34.0,74.3 A28.5,28.5 0 1,1 79.4,41.2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.2" />
+
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39.3,69.0 A21.0,21.0 0 0,1 65.5,36.4"
+        android:strokeAlpha="0.72"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.4" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,40.5 C55.2,48.2 59.8,52.8 67.5,54 C59.8,55.2 55.2,59.8 54,67.5 C52.8,59.8 48.2,55.2 40.5,54 C48.2,52.8 52.8,48.2 54,40.5 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M71.5,33.5 C72.1,36.8 74.2,38.9 77.5,39.5 C74.2,40.1 72.1,42.2 71.5,45.5 C70.9,42.2 68.8,40.1 65.5,39.5 C68.8,38.9 70.9,36.8 71.5,33.5 Z" />
+</vector>

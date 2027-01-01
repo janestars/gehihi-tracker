@@ -1,14 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Outer Track (5-Hour Quota Ring, r=28.5, 250° open gauge centered at 54,54) -->
     <path
-        android:fillColor="#38BDF8"
-        android:pathData="M54,24C56.8,40.4 67.6,51.2 84,54C67.6,56.8 56.8,67.6 54,84C51.2,67.6 40.4,56.8 24,54C40.4,51.2 51.2,40.4 54,24Z" />
+        android:fillColor="#00000000"
+        android:pathData="M34.0,74.3 A28.5,28.5 0 1,1 74.0,74.3"
+        android:strokeColor="#2494A3B8"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.2" />
+
+    <!-- Outer Active Arc (5-Hour Quota: Cyan -> Gemini Blue -> Indigo) -->
     <path
-        android:fillColor="#818CF8"
-        android:fillAlpha="0.85"
-        android:pathData="M74,26C75.2,32.8 79.2,36.8 86,38C79.2,39.2 75.2,43.2 74,50C72.8,43.2 68.8,39.2 62,38C68.8,36.8 72.8,32.8 74,26Z" />
+        android:fillColor="#00000000"
+        android:pathData="M34.0,74.3 A28.5,28.5 0 1,1 79.4,41.2"
+        android:strokeLineCap="round"
+        android:strokeWidth="4.2">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="26"
+                android:startY="72"
+                android:endX="82"
+                android:endY="36">
+                <item android:color="#38BDF8" android:offset="0.0" />
+                <item android:color="#4285F4" android:offset="0.52" />
+                <item android:color="#818CF8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Inner Track (Weekly Quota Ring, r=21.0, 240° open gauge) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39.3,69.0 A21.0,21.0 0 1,1 68.7,69.0"
+        android:strokeColor="#1F94A3B8"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.4" />
+
+    <!-- Inner Active Arc (Weekly Quota: Electric Blue -> Gemini Violet -> Soft Orchid) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39.3,69.0 A21.0,21.0 0 0,1 65.5,36.4"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.4">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="34"
+                android:startY="68"
+                android:endX="70"
+                android:endY="34">
+                <item android:color="#60A5FA" android:offset="0.0" />
+                <item android:color="#8B5CF6" android:offset="0.55" />
+                <item android:color="#C084FC" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Center Signature Gemini 4-Point Sparkle -->
+    <path android:pathData="M54,40.5 C55.2,48.2 59.8,52.8 67.5,54 C59.8,55.2 55.2,59.8 54,67.5 C52.8,59.8 48.2,55.2 40.5,54 C48.2,52.8 52.8,48.2 54,40.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="41"
+                android:startY="41"
+                android:endX="67"
+                android:endY="67">
+                <item android:color="#7DD3FC" android:offset="0.0" />
+                <item android:color="#4285F4" android:offset="0.42" />
+                <item android:color="#9333EA" android:offset="0.82" />
+                <item android:color="#E879F9" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Crisp luminous core inside the Gemini Sparkle -->
+    <path
+        android:fillColor="#D9FFFFFF"
+        android:pathData="M54,46.2 C54.7,50.7 57.3,53.3 61.8,54 C57.3,54.7 54.7,57.3 54,61.8 C53.3,57.3 50.7,54.7 46.2,54 C50.7,53.3 53.3,50.7 54,46.2 Z" />
+
+    <!-- Secondary Gemini Micro-Sparkle accent near top-right arc -->
+    <path android:pathData="M71.5,33.5 C72.1,36.8 74.2,38.9 77.5,39.5 C74.2,40.1 72.1,42.2 71.5,45.5 C70.9,42.2 68.8,40.1 65.5,39.5 C68.8,38.9 70.9,36.8 71.5,33.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="66"
+                android:startY="34"
+                android:endX="77"
+                android:endY="45">
+                <item android:color="#E0F2FE" android:offset="0.0" />
+                <item android:color="#38BDF8" android:offset="0.55" />
+                <item android:color="#A855F7" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>
