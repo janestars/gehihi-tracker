@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bgGrad" x1="10" y1="6" x2="98" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C1222"/>
+      <stop offset="55%" stop-color="#121A32"/>
+      <stop offset="100%" stop-color="#1B1938"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="54" cy="54" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#8B5CF6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0C1222" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="outerArcGrad" x1="22" y1="78" x2="86" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="52%" stop-color="#4285F4"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="innerArcGrad" x1="30" y1="72" x2="74" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <linearGradient id="geminiStarGrad" x1="38" y1="38" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="42%" stop-color="#4285F4"/>
+      <stop offset="82%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#E879F9"/>
+    </linearGradient>
+    <linearGradient id="miniStarGrad" x1="65" y1="33" x2="78" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed 500x500 square background -->
+  <rect x="0" y="0" width="108" height="108" fill="url(#bgGrad)"/>
+  <circle cx="54" cy="54" r="44" fill="url(#ambientGlow)"/>
+
+  <g transform="translate(54,54) scale(1.22) translate(-54,-54)">
+    <!-- Outer Track (5-Hour Quota Ring) -->
+    <path d="M34.0,74.3 A28.5,28.5 0 1,1 74.0,74.3"
+          fill="none" stroke="#94A3B8" stroke-opacity="0.16" stroke-width="4.2" stroke-linecap="round"/>
+    <!-- Outer Active Arc -->
+    <path d="M34.0,74.3 A28.5,28.5 0 1,1 79.4,41.2"
+          fill="none" stroke="url(#outerArcGrad)" stroke-width="4.2" stroke-linecap="round"/>
+
+    <!-- Inner Track (Weekly Quota Ring) -->
+    <path d="M39.3,69.0 A21.0,21.0 0 1,1 68.7,69.0"
+          fill="none" stroke="#94A3B8" stroke-opacity="0.14" stroke-width="3.4" stroke-linecap="round"/>
+    <!-- Inner Active Arc -->
+    <path d="M39.3,69.0 A21.0,21.0 0 0,1 65.5,36.4"
+          fill="none" stroke="url(#innerArcGrad)" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- Center Gemini 4-Point Sparkle -->
+    <path d="M54,40.5 C55.2,48.2 59.8,52.8 67.5,54 C59.8,55.2 55.2,59.8 54,67.5 C52.8,59.8 48.2,55.2 40.5,54 C48.2,52.8 52.8,48.2 54,40.5 Z"
+          fill="url(#geminiStarGrad)"/>
+    <!-- Luminous inner core -->
+    <path d="M54,46.2 C54.7,50.7 57.3,53.3 61.8,54 C57.3,54.7 54.7,57.3 54,61.8 C53.3,57.3 50.7,54.7 46.2,54 C50.7,53.3 53.3,50.7 54,46.2 Z"
+          fill="#FFFFFF" fill-opacity="0.85"/>
+
+    <!-- Secondary Gemini Micro-Sparkle -->
+    <path d="M71.5,33.5 C72.1,36.8 74.2,38.9 77.5,39.5 C74.2,40.1 72.1,42.2 71.5,45.5 C70.9,42.2 68.8,40.1 65.5,39.5 C68.8,38.9 70.9,36.8 71.5,33.5 Z"
+          fill="url(#miniStarGrad)"/>
+  </g>
+</svg>
