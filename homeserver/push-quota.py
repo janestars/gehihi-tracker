@@ -93,17 +93,42 @@ def main() -> None:
         idx = sys.argv.index("--input")
         raw = json.loads(Path(sys.argv[idx + 1]).read_text(encoding="utf-8"))
     else:
+        env = os.environ.copy()
+        home_dir = env.get("HOME") or str(Path.home())
+        env["HOME"] = home_dir
+        local_bin = str(Path(home_dir) / ".local" / "bin")
+        cur_path = env.get("PATH", "/usr/local/bin:/usr/bin:/bin")
+        if local_bin not in cur_path.split(":"):
+            env["PATH"] = f"{local_bin}:{cur_path}"
+        env.setdefault("TERM", "xterm-256color")
+
+        # Restore user D-Bus/XDG session in cron so agy can read Linux keyring if used
+        uid = os.getuid()
+        runtime_dir = Path(f"/run/user/{uid}")
+        if runtime_dir.is_dir():
+            env.setdefault("XDG_RUNTIME_DIR", str(runtime_dir))
+            bus_sock = runtime_dir / "bus"
+            if bus_sock.exists():
+                env.setdefault("DBUS_SESSION_BUS_ADDRESS", f"unix:path={bus_sock}")
+
         proc = subprocess.run(
             [agy_bin, "usage", "--json"],
             capture_output=True,
             text=True,
+            stdin=subprocess.DEVNULL,
+            env=env,
             timeout=30,
-            check=True,
+            check=False,
         )
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout or "").strip()
+            raise RuntimeError(
+                f"{agy_bin} usage --json failed (exit {proc.returncode}): {detail}"
+            )
         stdout = proc.stdout.strip()
         start = stdout.find("{")
         if start < 0:
-            raise RuntimeError(f"Unexpected output from {agy_bin} usage --json")
+            raise RuntimeError(f"Unexpected output from {agy_bin} usage --json: {stdout[:200]}")
         raw = json.loads(stdout[start:])
 
     payload = parse_agy_usage(raw)
