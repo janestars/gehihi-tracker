@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Gehihi Tracker quota push every 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnCalendar=*:0/5
+AccuracySec=15s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

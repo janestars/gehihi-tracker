@@ -1,0 +1,79 @@
+name: Build Gehihi Tracker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  worker-and-homeserver:
+    name: Cloudflare Worker & Homeserver Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Worker dependencies
+        working-directory: worker
+        run: npm install
+
+      - name: Generate Wrangler types & typecheck
+        working-directory: worker
+        run: |
+          npm run types
+          npm run typecheck
+
+      - name: Run Worker tests
+        working-directory: worker
+        run: npm test
+
+      - name: Verify homeserver script & parser
+        working-directory: homeserver
+        run: |
+          node --check push-quota.mjs
+          node -e '
+            import("./push-quota.mjs").then(({ parseAgyUsageJson }) => {
+              const out = parseAgyUsageJson({
+                plan: "Google AI Pro",
+                groups: [{
+                  group: "Gemini Models",
+                  five_hour: { remaining_fraction: 0.78, reset_time: "2027-01-01T07:14:00Z" },
+                  weekly: { remaining_percent: 64, reset_time: "2027-01-04T22:00:00Z" }
+                }]
+              });
+              if (out.gemini.fiveHour.remainingPct !== 78 || out.gemini.weekly.remainingPct !== 64) process.exit(1);
+            });
+          '
+
+  android-apk:
+    name: Build Android APK & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Android unit tests
+        working-directory: android
+        run: ./gradlew testDebugUnitTest
+
+      - name: Assemble Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: gehihi-tracker-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

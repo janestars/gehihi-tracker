@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gehihi-tracker-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "GEHIHI_KV",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ],
+  "vars": {
+    "OPENROUTER_CACHE_TTL_SECONDS": "60"
+  }
+  // Configure secrets with Wrangler CLI (never commit secrets):
+  //   npx wrangler secret put PUSH_TOKEN
+  //   npx wrangler secret put READ_TOKEN
+  //   npx wrangler secret put OPENROUTER_API_KEY   # Optional: enables server-side OpenRouter credit tracking
+}

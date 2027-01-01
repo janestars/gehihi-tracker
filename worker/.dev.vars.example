@@ -1,0 +1,5 @@
+# Copy this file to .dev.vars for local `wrangler dev` testing (never commit .dev.vars)
+PUSH_TOKEN=dev-push-secret-replace-me
+READ_TOKEN=dev-read-secret-replace-me
+# Optional: OpenRouter Management or API key for server-side credit tracking
+OPENROUTER_API_KEY=

@@ -1,0 +1,18 @@
+services:
+  gehihi-pusher:
+    image: node:22-alpine
+    container_name: gehihi-tracker-pusher
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./push-quota.mjs:/app/push-quota.mjs:ro
+      # Mount host agy binary and Antigravity auth directory into container if running inside Docker
+      - ${HOME}/.gemini:/root/.gemini:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          node /app/push-quota.mjs || true
+          sleep 300
+        done

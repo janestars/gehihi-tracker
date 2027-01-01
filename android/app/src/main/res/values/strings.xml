@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gehihi Tracker</string>
+    <string name="widget_label">Gemini Quota</string>
+    <string name="widget_description">Track Antigravity Gemini 5-hour &amp; weekly quota and OpenRouter credits in One UI 9 frosted style.</string>
+    <string name="widget_settings_title">Widget settings</string>
+    <string name="header_title">Gemini Quota</string>
+    <string name="label_five_hour">5-Hour Limit</string>
+    <string name="label_weekly">Weekly Limit</string>
+    <string name="label_openrouter">OpenRouter Credits</string>
+    <string name="refresh_desc">Refresh quota now</string>
+</resources>

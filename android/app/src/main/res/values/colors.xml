@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oneui_bg_dark">#171A21</color>
+    <color name="oneui_bg_light">#F4F6FA</color>
+    <color name="oneui_text_primary_dark">#F5F7FA</color>
+    <color name="oneui_text_secondary_dark">#A9B4C7</color>
+    <color name="oneui_text_primary_light">#111827</color>
+    <color name="oneui_text_secondary_light">#4B5563</color>
+    <color name="oneui_accent_blue">#38BDF8</color>
+    <color name="oneui_accent_indigo">#6366F1</color>
+    <color name="oneui_accent_emerald">#10B981</color>
+    <color name="oneui_divider_dark">#29FFFFFF</color>
+    <color name="oneui_divider_light">#22000000</color>
+    <color name="ic_launcher_bg">#111827</color>
+</resources>

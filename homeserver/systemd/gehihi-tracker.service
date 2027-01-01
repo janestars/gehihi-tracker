@@ -1,0 +1,13 @@
+[Unit]
+Description=Gehihi Tracker — Push Antigravity Gemini Quota to Cloudflare Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Update User and paths to match your homeserver account where `agy` is logged in
+User=YOUR_LINUX_USER
+WorkingDirectory=/opt/gehihi-tracker/homeserver
+EnvironmentFile=/opt/gehihi-tracker/homeserver/.env
+ExecStart=/usr/bin/node /opt/gehihi-tracker/homeserver/push-quota.mjs
+TimeoutStartSec=45s
