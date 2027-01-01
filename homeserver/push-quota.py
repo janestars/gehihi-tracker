@@ -121,6 +121,7 @@ def main() -> None:
         headers={
             "Authorization": f"Bearer {push_token}",
             "Content-Type": "application/json",
+            "User-Agent": "GehihiTracker-Homeserver/1.0",
         },
     )
     try:

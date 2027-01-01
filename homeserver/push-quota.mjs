@@ -241,6 +241,7 @@ async function main() {
     headers: {
       Authorization: `Bearer ${pushToken}`,
       "Content-Type": "application/json",
+      "User-Agent": "GehihiTracker-Homeserver/1.0",
     },
     body: JSON.stringify(payload),
   });
