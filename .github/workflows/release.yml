@@ -1,0 +1,64 @@
+name: Release Gehihi Tracker
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release-apk:
+    name: Build & Publish Release APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Android unit tests
+        working-directory: android
+        run: ./gradlew testDebugUnitTest
+
+      - name: Assemble Release APK
+        working-directory: android
+        run: ./gradlew assembleRelease
+
+      - name: Prepare Release Assets
+        env:
+          TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          mkdir -p release-assets
+          cp android/app/build/outputs/apk/release/app-release.apk "release-assets/gehihi-tracker-${TAG_NAME}.apk"
+          cp docs/assets/gehihi-logo-512.jpg "release-assets/gehihi-logo-512.jpg"
+          cp docs/assets/gehihi-logo-square-500.png "release-assets/gehihi-logo-square-500.png"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          gh release create "$TAG_NAME" \
+            "release-assets/gehihi-tracker-${TAG_NAME}.apk" \
+            "release-assets/gehihi-logo-512.jpg" \
+            "release-assets/gehihi-logo-square-500.png" \
+            --title "Gehihi Tracker ${TAG_NAME}" \
+            --notes "## Gehihi Tracker ${TAG_NAME}
+
+          - **Samsung One UI 9 Native Frosted-Glass Widget** (Galaxy Z Fold 5 Cover 4×1 & Main 4×2)
+          - **Antigravity Gemini 5-Hour & Weekly Quota** with reset countdown timers & warning colors
+          - **OpenRouter Credits** toggle via Cloudflare Worker proxy or direct API key
+          - **Light Mode Spark Gauge Adaptive Icon** tuned for One UI 9 squircle safe margins + Color Palette monochrome support
+          - **Battery-aware 5-minute auto-sync** via Homeserver → Cloudflare Worker + KV"
