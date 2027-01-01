@@ -200,6 +200,10 @@ async function runAgyUsage(agyBin) {
   const { stdout } = await execFileAsync(agyBin, ["usage", "--json"], {
     timeout: 30_000,
     maxBuffer: 1024 * 1024,
+    env: {
+      SSH_CONNECTION: "1",
+      ...process.env,
+    },
   });
   const trimmed = stdout.trim();
   const jsonStart = trimmed.search(/[\[{]/);

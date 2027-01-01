@@ -93,23 +93,21 @@ def main() -> None:
         idx = sys.argv.index("--input")
         raw = json.loads(Path(sys.argv[idx + 1]).read_text(encoding="utf-8"))
     else:
+        import pwd
+
         env = os.environ.copy()
-        home_dir = env.get("HOME") or str(Path.home())
+        pw = pwd.getpwuid(os.getuid())
+        home_dir = env.get("HOME") or pw.pw_dir
         env["HOME"] = home_dir
+        env.setdefault("USER", pw.pw_name)
+        env.setdefault("LOGNAME", pw.pw_name)
         local_bin = str(Path(home_dir) / ".local" / "bin")
         cur_path = env.get("PATH", "/usr/local/bin:/usr/bin:/bin")
         if local_bin not in cur_path.split(":"):
             env["PATH"] = f"{local_bin}:{cur_path}"
         env.setdefault("TERM", "xterm-256color")
-
-        # Restore user D-Bus/XDG session in cron so agy can read Linux keyring if used
-        uid = os.getuid()
-        runtime_dir = Path(f"/run/user/{uid}")
-        if runtime_dir.is_dir():
-            env.setdefault("XDG_RUNTIME_DIR", str(runtime_dir))
-            bus_sock = runtime_dir / "bus"
-            if bus_sock.exists():
-                env.setdefault("DBUS_SESSION_BUS_ADDRESS", f"unix:path={bus_sock}")
+        # Tell agy to use its SSH/headless file credential store in cron/systemd
+        env.setdefault("SSH_CONNECTION", "1")
 
         proc = subprocess.run(
             [agy_bin, "usage", "--json"],
